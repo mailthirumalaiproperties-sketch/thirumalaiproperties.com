@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import logoSymbol from '../assets/logo22.png';
+import { useOrg } from '../content';
 
 export default function Navbar({ activeTab: propsActiveTab, setActiveTab: propsSetActiveTab }) {
   const [isOpen, setIsOpen] = useState(false);
+  const org = useOrg();
   const [localActiveTab, setLocalActiveTab] = useState('Home');
 
   const activeTab = propsActiveTab !== undefined ? propsActiveTab : localActiveTab;
@@ -86,7 +88,7 @@ export default function Navbar({ activeTab: propsActiveTab, setActiveTab: propsS
           {/* Phone Call Button */}
           <div className="hidden lg:block lg:-mr-4">
             <a
-              href="tel:+919514476555"
+              href={org.phoneLink}
               className="flex items-center gap-3.5 bg-brand-yellow hover:bg-[#E5B002] active:scale-95 text-brand-dark px-6 py-2.5 rounded-xl font-bold tracking-wide shadow-md hover:shadow-lg transition-all duration-300"
             >
               <svg viewBox="0 0 24 24" className="w-5 h-5 text-brand-dark" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
@@ -94,7 +96,7 @@ export default function Navbar({ activeTab: propsActiveTab, setActiveTab: propsS
                 <path d="M14 6.5c1.5 0 3 1.5 3 3" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
                 <path d="M14 3.5c3.2 0 6 2.8 6 6" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
               </svg>
-              <span>+91 95144 76555</span>
+              <span>{org.phone}</span>
             </a>
           </div>
 
@@ -143,7 +145,7 @@ export default function Navbar({ activeTab: propsActiveTab, setActiveTab: propsS
           ))}
           <div className="pt-4 border-t border-stone-100">
             <a
-              href="tel:+919514476555"
+              href={org.phoneLink}
               className="flex items-center justify-center gap-2.5 bg-brand-yellow text-brand-dark px-6 py-4 rounded-xl font-bold tracking-wide shadow-md"
             >
               <svg viewBox="0 0 24 24" className="w-5 h-5 text-brand-dark" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
@@ -151,7 +153,7 @@ export default function Navbar({ activeTab: propsActiveTab, setActiveTab: propsS
                 <path d="M14 6.5c1.5 0 3 1.5 3 3" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
                 <path d="M14 3.5c3.2 0 6 2.8 6 6" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
               </svg>
-              <span>+91 95144 76555</span>
+              <span>{org.phone}</span>
             </a>
           </div>
         </div>

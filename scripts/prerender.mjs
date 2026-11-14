@@ -15,7 +15,7 @@ if (!existsSync(cmsPath)) {
   process.exit(1);
 }
 const cms = JSON.parse(readFileSync(cmsPath, 'utf8'));
-const { render, resolveRoute, buildHead, renderHead, dataKeyFor } = await import(pathToFileURL(join(ROOT, 'dist-ssr', 'entry-server.js')).href);
+const { render, resolveRoute, buildHead, renderHead, dataKeyFor, DEFAULT_IMAGES } = await import(pathToFileURL(join(ROOT, 'dist-ssr', 'entry-server.js')).href);
 
 const template = readFileSync(join(DIST, 'index.html'), 'utf8');
 const logo = readdirSync(join(DIST, 'assets')).find((f) => /^logo22-.*\.png$/.test(f));
@@ -24,6 +24,7 @@ const site = {
   settings: cms.settings,
   pages: cms.pages,
   categories: cms.categories,
+  content: cms.siteContent || {},
   logo: logo ? `/assets/${logo}` : null,
   defaultOgImage: cms.defaultOgImage || (logo ? `/assets/${logo}` : null),
 };
@@ -94,6 +95,9 @@ ${urls.map((u) => `  <url><loc>${SITE_URL}${u.loc}</loc><lastmod>${(u.lastmod ||
 </urlset>
 `;
 write(join(DIST, 'sitemap.xml'), sitemap);
+// Built-in photos, so the admin's "Edit website" page can show what a page uses
+// before the client picks their own (GitHub Pages allows cross-origin reads).
+write(join(DIST, 'site-default-images.json'), JSON.stringify(DEFAULT_IMAGES));
 write(join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 
 console.log(`Pre-rendered ${paths.length} pages + 404.html; sitemap has ${urls.length} URLs.`);

@@ -1,7 +1,8 @@
 import React from 'react';
-import luxuryVilla from '../assets/herobg22.png';
+import { useContent } from '../content';
 
 export default function Hero({ setActiveTab }) {
+  const c = useContent('home').hero;
   return (
     <section className="relative w-full overflow-hidden bg-white flex items-start pt-6 sm:pt-10 lg:pt-14">
       
@@ -16,28 +17,29 @@ export default function Hero({ setActiveTab }) {
             <div className="flex items-center gap-3 mb-4 sm:mb-5">
               <span className="h-[1.5px] w-8 bg-brand-gold"></span>
               <span className="text-xs sm:text-sm font-bold tracking-[0.25em] text-[#D49D0E] uppercase">
-                WELCOME TO
+                {c.tag}
               </span>
               <span className="h-[1.5px] w-8 bg-brand-gold"></span>
             </div>
 
             {/* Main Headings */}
             <h1 className="text-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-[#281B10] mb-5 leading-[1.08]">
-              YOUR TRUSTED
-              <span className="block text-[#D49D0E] mt-1">REAL ESTATE PARTNER</span>
-              <span className="block mt-1 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold">IN PONDICHERRY </span>
+              {c.titleLine1}
+              <span className="block text-[#D49D0E] mt-1">{c.titleLine2}</span>
+              <span className="block mt-1 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold">{c.titleLine3}</span>
             </h1>
 
             {/* Subtitle */}
             <div className="text-base sm:text-lg md:text-xl font-semibold text-[#3a3530] mb-10 leading-relaxed">
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                <span>Buying</span>
-                <span className="text-[#D49D0E] font-bold">•</span>
-                <span>Selling</span>
-                <span className="text-[#D49D0E] font-bold">•</span>
-                <span>Document Registration</span>
+                {c.highlights.map((item, i) => (
+                  <React.Fragment key={i}>
+                    {i > 0 && <span className="text-[#D49D0E] font-bold">•</span>}
+                    <span>{item}</span>
+                  </React.Fragment>
+                ))}
               </div>
-              <div className="mt-1.5">NRI Property Management</div>
+              {c.subline && <div className="mt-1.5">{c.subline}</div>}
             </div>
 
 
@@ -65,7 +67,7 @@ export default function Hero({ setActiveTab }) {
                 }}
                 className="group flex items-center justify-center gap-2 bg-brand-yellow hover:bg-[#E5B002] active:scale-98 text-brand-dark px-6 sm:px-8 py-4 sm:py-4.5 rounded-lg font-bold text-sm tracking-wider shadow-sm hover:shadow-md transition-all duration-300"
               >
-                Explore Services
+                {c.primaryButton}
                 <svg className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                 </svg>
@@ -84,7 +86,7 @@ export default function Hero({ setActiveTab }) {
                 }}
                 className="group flex items-center justify-center gap-2 bg-white hover:bg-stone-50 active:scale-98 text-brand-dark border-[1.5px] border-[#D49D0E] px-6 sm:px-8 py-4 sm:py-4.5 rounded-lg font-bold text-sm tracking-wider shadow-sm transition-all duration-300"
               >
-                Contact Us
+                {c.secondaryButton}
                 <svg className="w-5 h-5 text-[#D49D0E] transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                 </svg>
@@ -99,7 +101,7 @@ export default function Hero({ setActiveTab }) {
           {/* Mobile Image Container (Visible only on mobile/tablet) */}
           <div className="relative w-full h-[280px] sm:h-[350px] md:h-[400px] overflow-hidden  mt-6 lg:hidden animate-scale-in">
             <img
-              src={luxuryVilla}
+              src={c.image}
               alt="Thirumalai Properties"
               className="w-full h-full object-cover object-center"
             />
@@ -130,7 +132,7 @@ export default function Hero({ setActiveTab }) {
         <div className="relative w-full h-full text-stone-700">
           {/* Villa Photo */}
           <img
-            src={luxuryVilla}
+            src={c.image}
             alt="Thirumalai Properties Luxury Villa"
             className="w-full h-full object-cover object-center  transition-transform duration-1000 ease-out"
           />

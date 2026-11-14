@@ -1,8 +1,25 @@
 import React, { useState, useEffect } from 'react';
 import emailjs from '@emailjs/browser';
-import contactImg from '../assets/contact_living.png';
+import { useContent, useOrg } from '../content';
+
+const HERO_ICONS = [
+  <svg key="0" viewBox="0 0 24 24" className="w-5.5 h-5.5 text-[#D49D0E] stroke-current stroke-[1.5] fill-none" strokeLinecap="round" strokeLinejoin="round" xmlns="http://www.w3.org/2000/svg">
+    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+    <circle cx="12" cy="10" r="2" />
+  </svg>,
+  <svg key="1" viewBox="0 0 24 24" className="w-5.5 h-5.5 text-[#D49D0E] stroke-current stroke-[1.5] fill-none" strokeLinecap="round" strokeLinejoin="round" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="12" cy="12" r="10" />
+    <polyline points="12 6 12 12 16 14" />
+  </svg>,
+  <svg key="2" viewBox="0 0 24 24" className="w-5.5 h-5.5 text-[#D49D0E] stroke-current stroke-[1.5] fill-none" strokeLinecap="round" strokeLinejoin="round" xmlns="http://www.w3.org/2000/svg">
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+  </svg>,
+];
 
 export default function Contact() {
+  const c = useContent('contact');
+  const org = useOrg();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -90,14 +107,14 @@ export default function Contact() {
 
               {/* Category Tag */}
               <span className="text-xs sm:text-sm font-bold tracking-[0.25em] text-[#D49D0E] uppercase mb-4">
-                GET IN TOUCH
+                {c.hero.tag}
               </span>
 
               {/* Headings */}
               <h1 className="font-serif text-3.5xl sm:text-4.5xl lg:text-5xl font-extrabold text-stone-900 tracking-tight leading-tight">
-                We're Here to Help
+                {c.hero.titleLine1}
                 <span className="block mt-1">
-                  You Find the <span className="text-[#D49D0E]">Right Property</span>
+                  {c.hero.titleLine2} <span className="text-[#D49D0E]">{c.hero.titleHighlight}</span>
                 </span>
               </h1>
 
@@ -109,56 +126,26 @@ export default function Contact() {
 
               {/* Description Paragraphs */}
               <p className="text-stone-600 font-semibold text-xs sm:text-sm leading-relaxed max-w-lg mb-2">
-                Have questions about buying, selling or managing properties? Our team is ready to assist you.
+                {c.hero.paragraph1}
               </p>
               <p className="text-stone-500 font-semibold text-xs sm:text-sm leading-relaxed max-w-lg mb-10">
-                Reach out to us today!
+                {c.hero.paragraph2}
               </p>
 
               {/* Core Values Row (3 Columns) */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 w-full pt-4 border-t border-stone-100">
 
-                {/* Support */}
-                <div className="flex flex-col items-start text-left">
-                  <div className="w-12 h-12 rounded-full bg-[#FFFDF9] border border-[#D49D0E]/20 flex items-center justify-center mb-3 text-[#D49D0E]">
-                    <svg viewBox="0 0 24 24" className="w-5.5 h-5.5 text-[#D49D0E] stroke-current stroke-[1.5] fill-none" strokeLinecap="round" strokeLinejoin="round" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-                      <circle cx="12" cy="10" r="2" />
-                    </svg>
+                {c.hero.items.map((item, idx) => (
+                  <div key={idx} className="flex flex-col items-start text-left">
+                    <div className="w-12 h-12 rounded-full bg-[#FFFDF9] border border-[#D49D0E]/20 flex items-center justify-center mb-3 text-[#D49D0E]">
+                      {HERO_ICONS[idx % HERO_ICONS.length]}
+                    </div>
+                    <h4 className="text-xs sm:text-sm font-extrabold text-stone-900 mb-1">{item.title}</h4>
+                    <p className="text-[10px] font-semibold text-stone-500 leading-relaxed">
+                      {item.desc}
+                    </p>
                   </div>
-                  <h4 className="text-xs sm:text-sm font-extrabold text-stone-900 mb-1">Expert Support</h4>
-                  <p className="text-[10px] font-semibold text-stone-500 leading-relaxed">
-                    Talk to our property experts.
-                  </p>
-                </div>
-
-                {/* Response */}
-                <div className="flex flex-col items-start text-left">
-                  <div className="w-12 h-12 rounded-full bg-[#FFFDF9] border border-[#D49D0E]/20 flex items-center justify-center mb-3 text-[#D49D0E]">
-                    <svg viewBox="0 0 24 24" className="w-5.5 h-5.5 text-[#D49D0E] stroke-current stroke-[1.5] fill-none" strokeLinecap="round" strokeLinejoin="round" xmlns="http://www.w3.org/2000/svg">
-                      <circle cx="12" cy="12" r="10" />
-                      <polyline points="12 6 12 12 16 14" />
-                    </svg>
-                  </div>
-                  <h4 className="text-xs sm:text-sm font-extrabold text-stone-900 mb-1">Quick Response</h4>
-                  <p className="text-[10px] font-semibold text-stone-500 leading-relaxed">
-                    We value your time and respond fast.
-                  </p>
-                </div>
-
-                {/* Service */}
-                <div className="flex flex-col items-start text-left">
-                  <div className="w-12 h-12 rounded-full bg-[#FFFDF9] border border-[#D49D0E]/20 flex items-center justify-center mb-3 text-[#D49D0E]">
-                    <svg viewBox="0 0 24 24" className="w-5.5 h-5.5 text-[#D49D0E] stroke-current stroke-[1.5] fill-none" strokeLinecap="round" strokeLinejoin="round" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-                      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-                    </svg>
-                  </div>
-                  <h4 className="text-xs sm:text-sm font-extrabold text-stone-900 mb-1">Trusted Service</h4>
-                  <p className="text-[10px] font-semibold text-stone-500 leading-relaxed">
-                    Your satisfaction is our priority.
-                  </p>
-                </div>
+                ))}
 
               </div>
 
@@ -171,7 +158,7 @@ export default function Contact() {
         <div className="absolute right-0 top-0 bottom-0 w-[58%] xl:w-[56%] z-0 hidden lg:block overflow-hidden animate-scale-in">
           <div className="relative w-full h-full text-stone-700">
             <img
-              src={contactImg}
+              src={c.hero.image}
               alt="Cozy modern living room interior"
               className="w-full h-full object-cover object-center"
             />
@@ -205,15 +192,15 @@ export default function Contact() {
             <div className="lg:col-span-5 bg-[#FFFDF9]/60 border border-[#D49D0E]/10 rounded-[2rem] p-6 sm:p-10 shadow-sm flex flex-col items-start text-left">
 
               {/* Title */}
-              <h2 className="font-serif text-2xl font-extrabold text-stone-900 mb-1">Get In Touch</h2>
+              <h2 className="font-serif text-2xl font-extrabold text-stone-900 mb-1">{c.details.title}</h2>
               <div className="w-10 h-[2px] bg-[#D49D0E] mb-6"></div>
 
               {/* Sub-texts */}
               <p className="text-xs sm:text-sm font-bold text-stone-700 leading-snug">
-                Have a question or need assistance?
+                {c.details.line1}
               </p>
               <p className="text-xs sm:text-sm font-semibold text-stone-500 mb-8 leading-snug">
-                Reach out to us using the details below.
+                {c.details.line2}
               </p>
 
               {/* Info Items */}
@@ -228,7 +215,8 @@ export default function Contact() {
                   </div>
                   <div className="flex flex-col">
                     <span className="text-[11px] font-extrabold text-stone-400 uppercase tracking-wider mb-0.5">Phone</span>
-                    <span className="text-stone-800 text-sm font-extrabold leading-tight"> 96556 11234</span>
+                    <a href={org.phoneLink} className="text-stone-800 text-sm font-extrabold leading-tight hover:text-[#D49D0E]">{org.phone}</a>
+                    {org.phone2 && <a href={org.phone2Link} className="text-stone-800 text-sm font-extrabold leading-tight mt-1 hover:text-[#D49D0E]">{org.phone2}</a>}
                   </div>
                 </li>
 
@@ -241,8 +229,8 @@ export default function Contact() {
                   </div>
                   <div className="flex flex-col">
                     <span className="text-[11px] font-extrabold text-stone-400 uppercase tracking-wider mb-0.5">Email</span>
-                    <a href="mailto:mail.thirumalaiproperties@gmail.com" className="text-[#D49D0E] text-sm font-extrabold leading-tight select-all hover:underline">
-                      mail.thirumalaiproperties@gmail.com
+                    <a href={org.emailLink} className="text-[#D49D0E] text-sm font-extrabold leading-tight select-all hover:underline break-all">
+                      {org.email}
                     </a>
                   </div>
                 </li>
@@ -256,7 +244,7 @@ export default function Contact() {
                   </div>
                   <div className="flex flex-col">
                     <span className="text-[11px] font-extrabold text-stone-400 uppercase tracking-wider mb-0.5">Office Address</span>
-                    <span className="text-stone-800 text-sm font-extrabold leading-relaxed max-w-[280px]">No. 17 sakthi Nagar main road saram Puducherry - 605013</span>
+                    <span className="text-stone-800 text-sm font-extrabold leading-relaxed max-w-[280px]">{org.address}</span>
                   </div>
                 </li>
 
@@ -270,8 +258,8 @@ export default function Contact() {
                   </div>
                   <div className="flex flex-col">
                     <span className="text-[11px] font-extrabold text-stone-400 uppercase tracking-wider mb-0.5">Working Hours</span>
-                    <span className="text-stone-800 text-sm font-extrabold leading-snug">Mon - Sat: 9:00 AM - 7:00 PM</span>
-                    <span className="text-stone-500 text-xs font-bold mt-0.5 leading-snug">Sunday: By Appointment</span>
+                    <span className="text-stone-800 text-sm font-extrabold leading-snug">{c.details.hours}</span>
+                    {c.details.hoursNote && <span className="text-stone-500 text-xs font-bold mt-0.5 leading-snug">{c.details.hoursNote}</span>}
                   </div>
                 </li>
 
@@ -280,11 +268,11 @@ export default function Contact() {
 
             {/* Right Column: Send Us a Message (7 Columns) */}
             <div className="lg:col-span-7 bg-[#FFFDF9]/60 border border-[#D49D0E]/10 rounded-[2rem] p-6 sm:p-10 shadow-sm">
-              <h2 className="font-serif text-2xl font-extrabold text-stone-900 mb-1">Send Us a Message</h2>
+              <h2 className="font-serif text-2xl font-extrabold text-stone-900 mb-1">{c.form.title}</h2>
               <div className="w-10 h-[2px] bg-[#D49D0E] mb-6"></div>
 
               <p className="text-xs sm:text-sm font-semibold text-stone-500 mb-8 leading-relaxed">
-                Fill out the form below and our team will get back to you soon.
+                {c.form.text}
               </p>
 
               {submitStatus === 'success' ? (
@@ -293,8 +281,8 @@ export default function Contact() {
                     <circle cx="12" cy="12" r="10" />
                     <polyline points="22 4 12 14.01 9 11.01" />
                   </svg>
-                  <h3 className="font-bold text-base mb-1">Message Sent Successfully!</h3>
-                  <p className="text-xs font-medium opacity-90">Thank you for reaching out. We will contact you soon.</p>
+                  <h3 className="font-bold text-base mb-1">{c.form.successTitle}</h3>
+                  <p className="text-xs font-medium opacity-90">{c.form.successText}</p>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="flex flex-col gap-5">
@@ -305,7 +293,7 @@ export default function Contact() {
                         <line x1="12" y1="8" x2="12" y2="12" />
                         <line x1="12" y1="16" x2="12.01" y2="16" />
                       </svg>
-                      <span>Failed to send your message. Please check your connection or contact us directly.</span>
+                      <span>{c.form.errorText}</span>
                     </div>
                   )}
 
@@ -392,7 +380,7 @@ export default function Contact() {
                         </>
                       ) : (
                         <>
-                          <span>Send Message</span>
+                          <span>{c.form.button}</span>
                           <svg className="w-4 h-4 stroke-current stroke-[2.5] fill-none" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" xmlns="http://www.w3.org/2000/svg">
                             <line x1="22" y1="2" x2="11" y2="13" />
                             <polygon points="22 2 15 22 11 13 2 9 22 2" />
@@ -406,7 +394,7 @@ export default function Contact() {
                         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                         <polyline points="9 11 11 13 15 9" />
                       </svg>
-                      <span className="text-xs font-semibold">Your information is safe with us.</span>
+                      <span className="text-xs font-semibold">{c.form.privacyNote}</span>
                     </div>
                   </div>
                 </form>
@@ -428,7 +416,7 @@ export default function Contact() {
               <span className="w-1.5 h-1.5 rounded-full bg-[#D49D0E]"></span>
             </div>
             <h2 className="font-serif text-2xl sm:text-3xl font-extrabold text-stone-900 tracking-tight leading-tight">
-              Other Ways to Connect
+              {c.connect.title}
             </h2>
             <div className="hidden sm:flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-[#D49D0E]"></span>
@@ -441,7 +429,7 @@ export default function Contact() {
 
             {/* Card 1: WhatsApp */}
             <a
-              href="https://wa.me/919514476555"
+              href={org.whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
               className="bg-white border border-stone-100/80 hover:border-emerald-100 hover:shadow-md rounded-2xl p-6 flex items-center gap-4 transition-all duration-300 group"
@@ -453,15 +441,15 @@ export default function Contact() {
                 </svg>
               </div>
               <div className="flex flex-col">
-                <span className="text-sm font-extrabold text-stone-900 group-hover:text-[#D49D0E] transition-colors">WhatsApp</span>
-                <span className="text-[11px] font-semibold text-stone-400 mt-0.5">Chat with us for quick assistance</span>
-                <span className="text-sm font-extrabold text-[#128C7E] mt-2 tracking-wide">96556 11234</span>
+                <span className="text-sm font-extrabold text-stone-900 group-hover:text-[#D49D0E] transition-colors">{c.connect.whatsappTitle}</span>
+                <span className="text-[11px] font-semibold text-stone-400 mt-0.5">{c.connect.whatsappText}</span>
+                <span className="text-sm font-extrabold text-[#128C7E] mt-2 tracking-wide">{org.whatsappDisplay}</span>
               </div>
             </a>
 
             {/* Card 2: Call Us */}
             <a
-              href="tel:+919514476555"
+              href={org.phoneLink}
               className="bg-white border border-stone-100/80 hover:border-blue-100 hover:shadow-md rounded-2xl p-6 flex items-center gap-4 transition-all duration-300 group"
             >
               <div className="w-14 h-14 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
@@ -470,15 +458,15 @@ export default function Contact() {
                 </svg>
               </div>
               <div className="flex flex-col">
-                <span className="text-sm font-extrabold text-stone-900 group-hover:text-[#D49D0E] transition-colors">Call Us</span>
-                <span className="text-[11px] font-semibold text-stone-400 mt-0.5">Speak directly with our experts</span>
-                <span className="text-sm font-extrabold text-[#006097] mt-2 tracking-wide">96556 11234</span>
+                <span className="text-sm font-extrabold text-stone-900 group-hover:text-[#D49D0E] transition-colors">{c.connect.callTitle}</span>
+                <span className="text-[11px] font-semibold text-stone-400 mt-0.5">{c.connect.callText}</span>
+                <span className="text-sm font-extrabold text-[#006097] mt-2 tracking-wide">{org.phone}</span>
               </div>
             </a>
 
             {/* Card 3: Email Us */}
             <a
-              href="mailto:mail.thirumalaiproperties@gmail.com"
+              href={org.emailLink}
               className="bg-white border border-stone-100/80 hover:border-purple-100 hover:shadow-md rounded-2xl p-6 flex items-center gap-4 transition-all duration-300 group"
             >
               <div className="w-14 h-14 rounded-full bg-purple-50 text-purple-600 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
@@ -487,17 +475,17 @@ export default function Contact() {
                 </svg>
               </div>
               <div className="flex flex-col min-w-0 flex-1">
-                <span className="text-sm font-extrabold text-stone-900 group-hover:text-[#D49D0E] transition-colors">Email Us</span>
-                <span className="text-[11px] font-semibold text-stone-400 mt-0.5">Drop us an email anytime</span>
-                <span className="text-xs font-extrabold text-[#673AB7] mt-2 truncate block" title="mail.thirumalaiproperties@gmail.com">
-                  mail.thirumalaiproperties@gmail.com
+                <span className="text-sm font-extrabold text-stone-900 group-hover:text-[#D49D0E] transition-colors">{c.connect.emailTitle}</span>
+                <span className="text-[11px] font-semibold text-stone-400 mt-0.5">{c.connect.emailText}</span>
+                <span className="text-xs font-extrabold text-[#673AB7] mt-2 truncate block" title={org.email}>
+                  {org.email}
                 </span>
               </div>
             </a>
 
            
             <a
-              href="https://maps.google.com/?q=No.+17,+Sakthi+Nagar+Main+Road,+Saram,+Puducherry+-+605013"
+              href={org.mapLink}
               target="_blank"
               rel="noopener noreferrer"
               className="bg-white border border-stone-100/80 hover:border-[#D49D0E]/30 hover:shadow-md rounded-2xl p-6 flex items-center gap-4 transition-all duration-300 group"
@@ -508,10 +496,10 @@ export default function Contact() {
                 </svg>
               </div>
               <div className="flex flex-col">
-                <span className="text-sm font-extrabold text-stone-900 group-hover:text-[#D49D0E] transition-colors">Visit Office</span>
-                <span className="text-[11px] font-semibold text-stone-400 mt-0.5">Come and meet our team</span>
+                <span className="text-sm font-extrabold text-stone-900 group-hover:text-[#D49D0E] transition-colors">{c.connect.visitTitle}</span>
+                <span className="text-[11px] font-semibold text-stone-400 mt-0.5">{c.connect.visitText}</span>
                 <span className="text-sm font-extrabold text-[#D49D0E] mt-2 flex items-center gap-1 group-hover:translate-x-1 transition-transform duration-300">
-                  Get Directions <span className="text-base leading-none">&rarr;</span>
+                  {c.connect.visitLink} <span className="text-base leading-none">&rarr;</span>
                 </span>
               </div>
             </a>

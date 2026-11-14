@@ -2,8 +2,12 @@ import React, { useState, useEffect } from 'react';
 import logoSymbol from '../assets/logo1.png';
 import footerImg from '../assets/footer.png';
 import { pathForTab } from '../routes';
+import { useContent, useOrg } from '../content';
 
 export default function Footer({ setActiveTab }) {
+  const c = useContent('footer');
+  const home = useContent('home');
+  const org = useOrg();
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
@@ -67,7 +71,7 @@ export default function Footer({ setActiveTab }) {
           <div className="text-center md:text-left md:pl-28 lg:pl-36 xl:pl-48">
 
             <h3 className="font-serif text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#23190E] mt-1 leading-tight">
-              We're Here to Help You!
+              {c.cta.title}
             </h3>
           </div>
 
@@ -75,7 +79,7 @@ export default function Footer({ setActiveTab }) {
           <div className="flex flex-row items-center gap-4 sm:gap-6 flex-wrap justify-center">
             {/* Call Now Button */}
             <a
-              href="tel:+919514476555"
+              href={org.phoneLink}
               className="flex items-center gap-2.5 bg-white text-[#23190E] hover:bg-stone-50 active:scale-95 px-6 sm:px-8 py-3 rounded-xl font-extrabold text-sm tracking-wide shadow-md transition-all duration-300"
             >
               <svg viewBox="0 0 24 24" className="w-5 h-5 text-[#F5BC04]" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
@@ -83,12 +87,12 @@ export default function Footer({ setActiveTab }) {
                 <path d="M14 6.5c1.5 0 3 1.5 3 3" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
                 <path d="M14 3.5c3.2 0 6 2.8 6 6" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
               </svg>
-              <span>Call Now</span>
+              <span>{c.cta.callButton}</span>
             </a>
 
             {/* WhatsApp Button */}
             <a
-              href="https://wa.me/919514476555"
+              href={org.whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2.5 bg-white text-[#23190E] hover:bg-stone-50 active:scale-95 px-6 sm:px-8 py-3 rounded-xl font-extrabold text-sm tracking-wide shadow-md transition-all duration-300"
@@ -96,7 +100,7 @@ export default function Footer({ setActiveTab }) {
               <svg className="w-5 h-5 text-[#25D366] fill-current" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
                 <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3 18.7-68.1-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z" />
               </svg>
-              <span>WhatsApp Us</span>
+              <span>{c.cta.whatsappButton}</span>
             </a>
           </div>
         </div>
@@ -126,7 +130,7 @@ export default function Footer({ setActiveTab }) {
                 </div>
               </div>
               <p className="text-xs sm:text-sm font-semibold text-[#23190E] mb-6 leading-relaxed max-w-[280px]">
-                Your Trusted Partner in Real Estate & Documentation Services & NRI Properties Management in Pondicherry.
+                {c.about.text}
               </p>
 
               {/* Social Icon Rings */}
@@ -136,24 +140,24 @@ export default function Footer({ setActiveTab }) {
                     icon: 'M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z M17.5 6.5h.01',
                     label: 'Instagram',
                     isInsta: true,
-                    link: 'https://www.instagram.com/thirumalai_properties'
+                    link: org.instagram
                   },
                   {
                     label: 'YouTube',
                     isYoutube: true,
-                    link: 'https://www.youtube.com/@ThirumalaiProperties'
+                    link: org.youtube
                   },
                   {
                     icon: 'M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z',
                     label: 'Facebook',
-                    link: '#'
+                    link: org.facebook
                   },
-                ].map((social, i) => (
+                ].filter((social) => social.link).map((social, i) => (
                   <a
                     key={i}
                     href={social.link}
-                    target={social.link !== '#' ? '_blank' : undefined}
-                    rel={social.link !== '#' ? 'noopener noreferrer' : undefined}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     aria-label={social.label}
                     className="w-10 h-10 rounded-full border border-[#23190E]/20 flex items-center justify-center text-[#23190E] hover:border-[#23190E] hover:bg-[#23190E]/5 transition-all duration-300"
                   >
@@ -181,7 +185,7 @@ export default function Footer({ setActiveTab }) {
             {/* Column 2: Quick Links */}
             <div className="flex flex-col items-start md:pl-6 lg:pl-12 lg:pr-8 lg:border-r border-[#23190E]/10">
               <h4 className="text-base font-extrabold text-[#23190E] mb-5 uppercase tracking-wide">
-                Quick Links
+                {c.columns.quickLinksTitle}
               </h4>
               <ul className="space-y-3.5 text-sm font-semibold">
                 {['Home', 'Properties', 'Documents', 'NRI Property', 'Blog', 'About Us', 'Contact'].map((link) => (
@@ -201,14 +205,10 @@ export default function Footer({ setActiveTab }) {
             {/* Column 3: Our Services */}
             <div className="flex flex-col items-start md:pr-4 lg:pl-12 lg:pr-8 md:border-r lg:border-r border-[#23190E]/10">
               <h4 className="text-base font-extrabold text-[#23190E] mb-5 uppercase tracking-wide">
-                Our Services
+                {c.columns.servicesTitle}
               </h4>
               <ul className="space-y-3.5 text-sm font-semibold leading-snug">
-                {[
-                  { text: 'Buying & Selling of Properties', tab: 'Properties', targetId: null },
-                  { text: 'Document Registration & Writing', tab: 'Documents', targetId: null },
-                  { text: 'NRI Property Management', tab: 'NRI Property', targetId: null }
-                ].map((item, i) => (
+                {['Properties', 'Documents', 'NRI Property'].map((tab, i) => ({ tab, targetId: null, text: home.services.items[i]?.title })).filter((item) => item.text).map((item, i) => (
                   <li key={i}>
                     <a
                       href={pathForTab(item.tab)}
@@ -225,22 +225,22 @@ export default function Footer({ setActiveTab }) {
             {/* Column 4: Contact Us */}
             <div className="flex flex-col items-start md:pl-6 lg:pl-12">
               <h4 className="text-base font-extrabold text-[#23190E] mb-5 uppercase tracking-wide">
-                Contact Us
+                {c.columns.contactTitle}
               </h4>
               <ul className="space-y-4 text-sm font-semibold">
                 <li className="flex items-start gap-3 leading-snug">
                   <svg viewBox="0 0 24 24" className="w-5.5 h-5.5 text-[#23190E] flex-shrink-0 mt-0.5 fill-current" xmlns="http://www.w3.org/2000/svg">
                     <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
                   </svg>
-                  <span>No. 17 sakthi Nagar main road saram Puducherry - 605013</span>
+                  <a href={org.mapLink} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-all duration-300">{org.address}</a>
                 </li>
                 <li className="flex items-start gap-3">
                   <svg viewBox="0 0 24 24" className="w-5.5 h-5.5 text-[#23190E] flex-shrink-0 mt-0.5 fill-current" xmlns="http://www.w3.org/2000/svg">
                     <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 00-1.01.24l-2.2 2.2a15.045 15.045 0 01-6.59-6.59l2.2-2.21a.96.96 0 00.25-1A11.56 11.56 0 018.82 4c0-.55-.45-1-1-1H4a1 1 0 00-1 1c0 9.39 7.61 17 17 17a1 1 0 001-1v-3.58c0-.56-.45-1.04-1-1.04z" />
                   </svg>
                   <div className="flex flex-col gap-1">
-                    <span>+91 95144 76555</span>
-                    <span>+91 96556 11234</span>
+                    <a href={org.phoneLink} className="hover:text-white transition-all duration-300">{org.phone}</a>
+                    {org.phone2 && <a href={org.phone2Link} className="hover:text-white transition-all duration-300">{org.phone2}</a>}
 
                   </div>
                 </li>
@@ -248,7 +248,7 @@ export default function Footer({ setActiveTab }) {
                   <svg viewBox="0 0 24 24" className="w-5.5 h-5.5 text-[#23190E] flex-shrink-0 fill-current" xmlns="http://www.w3.org/2000/svg">
                     <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
                   </svg>
-                  <span>mail.thirumalaiproperties@gmail.com</span>
+                  <a href={org.emailLink} className="hover:text-white transition-all duration-300 break-all">{org.email}</a>
                 </li>
               </ul>
             </div>
@@ -258,7 +258,7 @@ export default function Footer({ setActiveTab }) {
           {/* Copyright & Legal Row */}
           <div className="border-t border-[#23190E]/10 mt-8 pt-4 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-semibold">
             <span>
-              © 2026 THIRUMALAI PROPERTIES.
+              {c.copyright}
             </span>
 
           </div>

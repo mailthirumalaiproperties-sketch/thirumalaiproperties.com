@@ -8,7 +8,7 @@ import { RouterProvider } from './router.jsx'
 // Pre-rendered pages (production) embed their data and HTML; `npm run dev`
 // pages don't, so they fall back to a plain client render with empty CMS data.
 const initial = window.__INITIAL_DATA__ ?? {
-  site: { settings: {}, pages: {}, categories: [] },
+  site: { settings: {}, pages: {}, categories: [], content: {} },
   routeKey: null,
   routeData: null,
 }

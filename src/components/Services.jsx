@@ -1,13 +1,11 @@
 import React from 'react';
-import buyingImg from '../assets/service_buying.png';
-import docsImg from '../assets/bond.png';
-import nriImg from '../assets/service_nri.png';
+import { useContent } from '../content';
 
 export default function Services({ setActiveTab }) {
-  const servicesData = [
+  const c = useContent('home').services;
+  // Icons and links stay with each card; titles, points and photos come from the CMS.
+  const cards = [
     {
-      title: 'Buying & Selling of Properties',
-      image: buyingImg,
       icon: (
         <svg viewBox="0 0 24 24" className="w-6.5 h-6.5 text-white fill-none stroke-current stroke-2" xmlns="http://www.w3.org/2000/svg">
           <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
@@ -15,18 +13,10 @@ export default function Services({ setActiveTab }) {
           <circle cx="12" cy="12" r="3" />
         </svg>
       ),
-      points: [
-        'Residential & Commercial',
-        'Property Consultation',
-        'Market Analysis',
-        'Hassle-free Transactions',
-      ],
       link: '#contact-buying',
       tab: 'Properties',
     },
     {
-      title: 'Document Registration & Writing',
-      image: docsImg,
       icon: (
         <svg viewBox="0 0 24 24" className="w-6.5 h-6.5 text-white fill-none stroke-current stroke-2" xmlns="http://www.w3.org/2000/svg">
           <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
@@ -36,18 +26,10 @@ export default function Services({ setActiveTab }) {
           <polyline points="10 9 9 9 8 9" />
         </svg>
       ),
-      points: [
-        'Sale Deed Registration',
-        'Agreement Drafting',
-        'Legal Verification',
-        'Document Writing Services',
-      ],
       link: '#contact-docs',
       tab: 'Documents',
     },
     {
-      title: 'NRI Property Management',
-      image: nriImg,
       icon: (
         <svg viewBox="0 0 24 24" className="w-6.5 h-6.5 text-white fill-none stroke-current stroke-2" xmlns="http://www.w3.org/2000/svg">
           <circle cx="12" cy="12" r="10" />
@@ -55,16 +37,11 @@ export default function Services({ setActiveTab }) {
           <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
         </svg>
       ),
-      points: [
-        'Property Monitoring',
-        'Rental Management',
-        'Tax & Legal Assistance',
-        'Power of Attorney Support',
-      ],
       link: '#contact-nri',
       tab: 'NRI Property',
     },
   ];
+  const servicesData = c.items.map((item, i) => ({ ...cards[i % cards.length], ...item }));
 
   return (
     <section id="services" className="w-full pt-6 pb-20 px-4 sm:px-6 lg:px-8">
@@ -75,12 +52,12 @@ export default function Services({ setActiveTab }) {
           <div className="flex items-center gap-3 mb-4">
             <span className="h-[1.5px] w-8 bg-brand-gold"></span>
             <span className="text-xs sm:text-sm font-bold tracking-[0.25em] text-[#D49D0E] uppercase">
-              OUR SERVICES
+              {c.tag}
             </span>
             <span className="h-[1.5px] w-8 bg-brand-gold"></span>
           </div>
           <h2 className="text-serif text-2.5xl sm:text-3.5xl md:text-4.5xl font-bold text-center text-[#281B10] leading-tight">
-            Complete Property Solutions in Pondicherry & Puducherry
+            {c.title}
           </h2>
         </div>
 
@@ -141,7 +118,7 @@ export default function Services({ setActiveTab }) {
                   }}
                   className="flex items-center justify-between mt-8 pt-5 border-t border-stone-100 text-[#281B10] hover:text-[#D49D0E] font-bold text-sm tracking-wider transition-colors duration-300"
                 >
-                  <span>Learn More</span>
+                  <span>{c.linkText}</span>
                   <svg className="w-5 h-5 text-[#D49D0E] transform group-hover:translate-x-1 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                   </svg>

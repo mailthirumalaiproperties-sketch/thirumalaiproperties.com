@@ -37,6 +37,8 @@ Every page has its own URL and pre-rendered HTML:
 | `/blog/<slug>/` | Article |
 | `/blog-media/<file>` | Article images and PDF downloads (copied from the CMS at build time) |
 
+The text and photos of the main pages are edited in the admin under **Edit website**. Built-in text lives in `src/content/defaults.json` and is used for anything the client hasn't changed; saved content arrives in the build data and replaces it field by field (`src/content/index.js`). Phone numbers, email, address and social links come from the admin's Site settings. **If you change `src/content/defaults.json`, copy it to `admin/src/lib/website-defaults.json` in the CMS repo** so the admin shows the same text. Icons and layout stay in the components; cards that have their own icon are fixed in number.
+
 Page titles, descriptions, social images and Google structured data come from the CMS (`src/seo/head.js`). The live site never calls the CMS API from the browser: everything is in the static files.
 
 ## Local development
@@ -127,6 +129,7 @@ src/seo/head.js          <title>, meta, Open Graph, JSON-LD for every route
 src/entry-client.jsx     Browser entry (hydrates pre-rendered HTML)
 src/entry-server.jsx     Build-time renderer used by scripts/prerender.mjs
 src/components/          Site sections (Navbar, Hero, Properties, Contact, Footer, …)
+src/content/             Editable page text: defaults.json + useContent()/useOrg() (merges "Edit website" content)
 scripts/fetch-cms.mjs    Downloads + sanitizes CMS content before the build
 scripts/prerender.mjs    Writes one HTML file per page, sitemap.xml, robots.txt, 404.html
 ```

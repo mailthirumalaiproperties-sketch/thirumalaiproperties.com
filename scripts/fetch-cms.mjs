@@ -3,7 +3,8 @@
 //
 //   CMS_API_URL=https://<worker>.workers.dev node scripts/fetch-cms.mjs
 //
-// Writes .cms/content.json and public/blog-media/*. Without CMS_API_URL the site
+// Writes .cms/content.json and public/blog-media/* (article files and the photos
+// chosen on the admin's "Edit website" page). Without CMS_API_URL the site
 // builds with default page SEO and an empty blog.
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -37,6 +38,7 @@ const FALLBACK = {
   categories: [],
   posts: [],
   media: [],
+  siteContent: {},
 };
 
 /**
@@ -179,10 +181,21 @@ async function main() {
   );
   const defaultOgImage = imageMedia(raw.settings.seo_defaults?.defaultOgMediaId)?.src ?? null;
 
+  // Website text and photos from "Edit website": swap photo ids for this site's copies.
+  // A photo that is missing (deleted) becomes "", so the page shows its built-in image.
+  const withImagePaths = (value) => {
+    if (Array.isArray(value)) return value.map(withImagePaths);
+    if (value && typeof value === 'object') {
+      return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, k === 'image' ? imageMedia(v)?.src ?? '' : withImagePaths(v)]));
+    }
+    return value;
+  };
+  const siteContent = withImagePaths(raw.siteContent || {});
+
   mkdirSync(join(ROOT, '.cms'), { recursive: true });
   writeFileSync(
     join(ROOT, '.cms', 'content.json'),
-    JSON.stringify({ generatedAt: new Date().toISOString(), settings: raw.settings, pages, categories, posts, defaultOgImage }, null, 2)
+    JSON.stringify({ generatedAt: new Date().toISOString(), settings: raw.settings, siteContent, pages, categories, posts, defaultOgImage }, null, 2)
   );
   console.log(`Wrote .cms/content.json (${posts.length} posts) and ${Object.keys(media).length} files to public/blog-media/`);
 }

@@ -1,117 +1,65 @@
 import React, { useState, useEffect } from 'react';
-import testimonialImg1 from '../assets/tes.png';
-import testimonialImg2 from '../assets/service_buying.png';
-import testimonialImg3 from '../assets/service_documents.png';
-import testimonialImg4 from '../assets/service_nri.png';
+import { useContent } from '../content';
 
 export default function Process() {
-  const steps = [
-    {
-      num: '01',
-      title: 'Consultation',
-      desc: 'We understand your requirements.',
-      icon: (
-        <svg viewBox="0 0 24 24" className="w-9 h-9 text-[#D49D0E] stroke-current stroke-[1.75] fill-none" strokeLinecap="round" strokeLinejoin="round" xmlns="http://www.w3.org/2000/svg">
+  const home = useContent('home');
+  const icons = [
+    (
+        <svg key="0" viewBox="0 0 24 24" className="w-9 h-9 text-[#D49D0E] stroke-current stroke-[1.75] fill-none" strokeLinecap="round" strokeLinejoin="round" xmlns="http://www.w3.org/2000/svg">
           <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
           <circle cx="9" cy="7" r="4" />
           <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
           <path d="M16 3.13a4 4 0 0 1 0 7.75" />
         </svg>
-      )
-    },
-    {
-      num: '02',
-      title: 'Property Verification',
-      desc: 'We verify all property details & documents.',
-      icon: (
-        <svg viewBox="0 0 24 24" className="w-9 h-9 text-[#D49D0E] stroke-current stroke-[1.75] fill-none" strokeLinecap="round" strokeLinejoin="round" xmlns="http://www.w3.org/2000/svg">
+    ),
+    (
+        <svg key="1" viewBox="0 0 24 24" className="w-9 h-9 text-[#D49D0E] stroke-current stroke-[1.75] fill-none" strokeLinecap="round" strokeLinejoin="round" xmlns="http://www.w3.org/2000/svg">
           <path d="M3 10.5L12 2.5L21 10.5V21.5H12" />
           <circle cx="16" cy="16" r="3" />
           <line x1="18.5" y1="18.5" x2="21" y2="21" />
           <path d="M3 21.5h6" />
         </svg>
-      )
-    },
-    {
-      num: '03',
-      title: 'Documentation',
-      desc: 'We prepare & verify all legal documents.',
-      icon: (
-        <svg viewBox="0 0 24 24" className="w-9 h-9 text-[#D49D0E] stroke-current stroke-[1.75] fill-none" strokeLinecap="round" strokeLinejoin="round" xmlns="http://www.w3.org/2000/svg">
+    ),
+    (
+        <svg key="2" viewBox="0 0 24 24" className="w-9 h-9 text-[#D49D0E] stroke-current stroke-[1.75] fill-none" strokeLinecap="round" strokeLinejoin="round" xmlns="http://www.w3.org/2000/svg">
           <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
           <polyline points="14 2 14 8 20 8" />
           <line x1="16" y1="13" x2="8" y2="13" />
           <line x1="16" y1="17" x2="8" y2="17" />
           <line x1="10" y1="9" x2="8" y2="9" />
         </svg>
-      )
-    },
-    {
-      num: '04',
-      title: 'Registration',
-      desc: 'Smooth registration with legal compliance.',
-      icon: (
-        <svg viewBox="0 0 24 24" className="w-9 h-9 text-[#D49D0E] stroke-current stroke-[1.75] fill-none" strokeLinecap="round" strokeLinejoin="round" xmlns="http://www.w3.org/2000/svg">
+    ),
+    (
+        <svg key="3" viewBox="0 0 24 24" className="w-9 h-9 text-[#D49D0E] stroke-current stroke-[1.75] fill-none" strokeLinecap="round" strokeLinejoin="round" xmlns="http://www.w3.org/2000/svg">
           <circle cx="7.5" cy="15.5" r="4.5" />
           <path d="M11.5 11.5L20 3" />
           <path d="M16 7l2 2" />
           <path d="M13 10l2 2" />
           <path d="M20 3h1v1v2h-1v-2z" />
         </svg>
-      )
-    },
-    {
-      num: '05',
-      title: 'Successful Completion',
-      desc: 'Peace of mind & lifelong relationship.',
-      icon: (
-        <svg viewBox="0 0 24 24" className="w-9 h-9 text-[#D49D0E] stroke-current stroke-2 fill-none" strokeLinecap="round" strokeLinejoin="round" xmlns="http://www.w3.org/2000/svg">
+    ),
+    (
+        <svg key="4" viewBox="0 0 24 24" className="w-9 h-9 text-[#D49D0E] stroke-current stroke-2 fill-none" strokeLinecap="round" strokeLinejoin="round" xmlns="http://www.w3.org/2000/svg">
           <circle cx="12" cy="12" r="10" />
           <polyline points="8 12 11 15 16 10" />
         </svg>
-      )
-    }
+    ),
   ];
+  const steps = home.process.steps.map((step, i) => ({ ...step, num: String(i + 1).padStart(2, '0'), icon: icons[i % icons.length] }));
 
-  const testimonials = [
-    {
-      quote: "Excellent service and smooth process! The team at Thirumalai Properties guided us at every step. Highly recommended!",
-      author: "Ramesh Kumar",
-      stars: 5,
-      image: testimonialImg1,
-      alt: "Cozy modern living room with warm sofa"
-    },
-    {
-      quote: "Extremely professional and transparent documentation. They helped us buy our dream villa without any hassle. A++ service!",
-      author: "Suresh Pillai",
-      stars: 5,
-      image: testimonialImg2,
-      alt: "Double story luxury villa exterior and lawns"
-    },
-    {
-      quote: "As an NRI, I was worried about property verification. Thirumalai Properties did a fantastic job verifying everything. Trustworthy team!",
-      author: "Priya Ramakrishnan",
-      stars: 5,
-      image: testimonialImg4,
-      alt: "Global modern skyscrapers city view at sunset"
-    },
-    {
-      quote: "Great support after registration too! They helped with tax transfers and utility connections. Excellent customer care.",
-      author: "Rajesh Sekhar",
-      stars: 5,
-      image: testimonialImg3,
-      alt: "Legal registration paperwork and wood stamp desk"
-    }
-  ];
+  const testimonials = home.testimonials.items.map((t) => ({ ...t, stars: Math.min(5, Math.max(0, Math.round(Number(t.stars) || 0))), alt: `Photo for ${t.author}'s review` }));
+  const count = testimonials.length;
 
   const [activeSlide, setActiveSlide] = useState(0);
 
   useEffect(() => {
+    if (count < 2) return undefined;
     const interval = setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % testimonials.length);
+      setActiveSlide((prev) => (prev + 1) % count);
     }, 4000);
     return () => clearInterval(interval);
-  }, []);
+  }, [count]);
+  const current = testimonials[activeSlide % Math.max(count, 1)];
 
   return (
     <section id="process" className="w-full py-16 px-4 sm:px-6 lg:px-8 bg-white overflow-hidden">
@@ -122,12 +70,12 @@ export default function Process() {
           <div className="flex items-center gap-3 mb-4">
             <span className="h-[1.5px] w-8 bg-[#D49D0E]"></span>
             <span className="text-xs sm:text-sm font-bold tracking-[0.25em] text-[#D49D0E] uppercase">
-              OUR PROCESS
+              {home.process.tag}
             </span>
             <span className="h-[1.5px] w-8 bg-[#D49D0E]"></span>
           </div>
           <h2 className="text-serif text-3xl sm:text-4xl md:text-5xl font-bold text-center text-[#281B10] leading-tight">
-            Simple. Transparent. Effective.
+            {home.process.title}
           </h2>
         </div>
 
@@ -183,7 +131,7 @@ export default function Process() {
         </div>
 
         {/* Testimonial Card Slider */}
-        <div className="mt-16 md:mt-24 bg-[#FAF7F0] rounded-[2rem] overflow-hidden border border-stone-100/50 shadow-sm relative flex flex-col md:flex-row items-stretch justify-between h-auto md:h-[200px]">
+        {current && <div className="mt-16 md:mt-24 bg-[#FAF7F0] rounded-[2rem] overflow-hidden border border-stone-100/50 shadow-sm relative flex flex-col md:flex-row items-stretch justify-between h-auto md:h-[200px]">
           
           {/* Left Side: Review Content with Fade Animation */}
           <div className="flex-1 p-6 sm:p-8 md:p-8 flex items-start gap-4 sm:gap-6 z-10">
@@ -191,16 +139,16 @@ export default function Process() {
             
             <div key={activeSlide} className="flex flex-col flex-1 animate-fade-in-up">
               <p className="text-sm sm:text-base md:text-lg font-semibold text-stone-800 leading-relaxed min-h-[96px] sm:min-h-[64px] md:min-h-[46px]">
-                {testimonials[activeSlide].quote}
+                {current.quote}
               </p>
               
               <div className="flex flex-row items-center justify-between mt-8 flex-wrap gap-4">
                 <div className="flex flex-wrap items-center gap-4">
                   <span className="font-extrabold text-stone-900 text-sm sm:text-base">
-                    – {testimonials[activeSlide].author}
+                    – {current.author}
                   </span>
                   <div className="flex items-center gap-1">
-                    {[...Array(testimonials[activeSlide].stars)].map((_, i) => (
+                    {[...Array(current.stars)].map((_, i) => (
                       <svg key={i} className="w-4.5 h-4.5 text-[#F5BC04] fill-current" viewBox="0 0 20 20">
                         <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                       </svg>
@@ -232,8 +180,8 @@ export default function Process() {
           <div className="relative w-full md:w-[42%] h-[200px] md:h-full overflow-hidden">
             <img
               key={activeSlide}
-              src={testimonials[activeSlide].image}
-              alt={testimonials[activeSlide].alt}
+              src={current.image}
+              alt={current.alt}
               className="w-full h-full object-cover animate-fade-in-up"
             />
             {/* Soft gradient mask fading to the cream background on the left */}
@@ -241,7 +189,7 @@ export default function Process() {
             {/* Mobile top mask */}
             <div className="absolute inset-x-0 -top-1 h-12 bg-gradient-to-b from-[#FAF7F0] to-transparent pointer-events-none md:hidden" />
           </div>
-        </div>
+        </div>}
 
       </div>
     </section>

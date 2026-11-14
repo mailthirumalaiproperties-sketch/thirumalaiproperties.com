@@ -7,6 +7,7 @@ import { RouterProvider } from './router.jsx'
 export { resolveRoute } from './routes.js'
 export { buildHead, renderHead } from './seo/head.js'
 export { dataKeyFor } from './blog/data.jsx'
+export { DEFAULT_IMAGES } from './content/index.js'
 
 /** Renders one page to HTML at build time (see scripts/prerender.mjs). */
 export function render(path, initial) {
