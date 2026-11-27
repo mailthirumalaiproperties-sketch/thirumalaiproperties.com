@@ -15,7 +15,7 @@ if (!existsSync(cmsPath)) {
   process.exit(1);
 }
 const cms = JSON.parse(readFileSync(cmsPath, 'utf8'));
-const { render, resolveRoute, buildHead, renderHead, dataKeyFor, DEFAULT_IMAGES } = await import(pathToFileURL(join(ROOT, 'dist-ssr', 'entry-server.js')).href);
+const { render, resolveRoute, buildHead, renderHead, googleAnalyticsTag, dataKeyFor, DEFAULT_IMAGES } = await import(pathToFileURL(join(ROOT, 'dist-ssr', 'entry-server.js')).href);
 
 const template = readFileSync(join(DIST, 'index.html'), 'utf8');
 const logo = readdirSync(join(DIST, 'assets')).find((f) => /^logo22-.*\.png$/.test(f));
@@ -64,6 +64,11 @@ const paths = [
 
 const jsonForScript = (data) => JSON.stringify(data).replace(/</g, '\\u003c');
 
+// Google Analytics loader for the ID the client saved in the admin's SEO settings
+// (settings.seo_defaults.googleAnalyticsId). Empty string when none is set, so GA
+// only loads once the client enters a Measurement ID.
+const gaTag = googleAnalyticsTag(cms.settings?.seo_defaults?.googleAnalyticsId);
+
 function renderPage(path) {
   const route = resolveRoute(path);
   const routeKey = dataKeyFor(route);
@@ -71,10 +76,11 @@ function renderPage(path) {
   const initial = { site, routeKey, routeData };
   const blog = route.type === 'blog-post' ? { post: routeData?.post } : { category: cms.categories.find((c) => c.slug === route.slug) };
   const head = renderHead(buildHead(route, site, blog));
-  return template
+  const html = template
     .replace(/<!--app-head:start-->[\s\S]*?<!--app-head:end-->/, head)
     .replace('<!--app-html-->', render(path, initial))
     .replace('<!--app-data-->', `<script>window.__INITIAL_DATA__=${jsonForScript(initial)}</script>`);
+  return gaTag ? html.replace('</head>', () => `    ${gaTag}\n  </head>`) : html;
 }
 
 for (const path of paths) {

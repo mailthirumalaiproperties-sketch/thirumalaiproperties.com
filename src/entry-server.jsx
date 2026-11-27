@@ -5,7 +5,7 @@ import { DataProvider } from './blog/data.jsx'
 import { RouterProvider } from './router.jsx'
 
 export { resolveRoute } from './routes.js'
-export { buildHead, renderHead } from './seo/head.js'
+export { buildHead, renderHead, googleAnalyticsTag } from './seo/head.js'
 export { dataKeyFor } from './blog/data.jsx'
 export { DEFAULT_IMAGES } from './content/index.js'
 

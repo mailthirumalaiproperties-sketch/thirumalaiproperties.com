@@ -165,6 +165,26 @@ export function renderHead(head) {
   return tags.join('\n    ');
 }
 
+/**
+ * Script tags that load Google Analytics (gtag.js) for a GA4 Measurement ID —
+ * the "Google Analytics ID" the client saves in the admin's SEO settings, read
+ * here as settings.seo_defaults.googleAnalyticsId. scripts/prerender.mjs injects
+ * the result once into every pre-rendered page's <head>. Because the site is a
+ * single-page app that never fully reloads, this one tag persists across in-site
+ * navigation and GA4 Enhanced Measurement (on by default) records each page
+ * change, so no per-page tracking code is needed. Returns '' when no valid ID is
+ * set, so the tag only appears once the client enters one. The G-xxxx format is
+ * validated, so the id is safe to interpolate into the script below.
+ */
+export function googleAnalyticsTag(measurementId) {
+  const id = String(measurementId || '').trim();
+  if (!/^G-[A-Z0-9]+$/i.test(id)) return '';
+  return (
+    `<script async src="https://www.googletagmanager.com/gtag/js?id=${id}"></script>\n` +
+    `    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${id}');</script>`
+  );
+}
+
 /** Updates document <head> after client-side navigation. */
 export function applyHead(head) {
   document.title = head.title;
